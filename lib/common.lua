@@ -548,10 +548,10 @@ function Utils.PrintOutput(mychat_tab, main_console, msg, ...)
 
     if mychat_tab == nil then
         print(msg)
-    elseif MyUI.MyChatHandler ~= nil and main_console then
+    elseif MyUI ~= nil and MyUI.MyChatHandler ~= nil and main_console then
         MyUI.MyChatHandler(mychat_tab, msg)
         print(msg)
-    elseif MyUI.MyChatHandler ~= nil then
+    elseif MyUI ~= nil and MyUI.MyChatHandler ~= nil then
         MyUI.MyChatHandler(mychat_tab, msg)
     else
         print(msg)
