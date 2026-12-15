@@ -3367,10 +3367,11 @@ function Module.Unload()
 end
 
 local function init()
-    Module.InitDB()
+    -- mq.pickle creates the config folders, SQLite won't, so this must run before InitDB
     if not Module.Utils.File.Exists(Module.Logtouch) then
         mq.pickle(Module.Logtouch, { touched = true, })
     end
+    Module.InitDB()
     loadSettings()
     BuildEvents()
 
